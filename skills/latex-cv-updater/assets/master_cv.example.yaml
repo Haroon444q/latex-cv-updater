@@ -1,0 +1,149 @@
+# Example Bilingual Master CV (Public Template - Dummy Data Only)
+# Copy this file to your private gitignored folder (e.g., context/cv/master_cv.yaml)
+# and replace with your own details. Inline `backticks` render as \texttt{...} in LaTeX.
+
+profile:
+  name: "Alex Weber"
+  headline:
+    en: "Computer Science | Software Development, Cloud Systems & Automation"
+    de: "Informatik | Softwareentwicklung, Cloud-Systeme & Automatisierung"
+  location:
+    en: "Munich, Germany"
+    de: "München, Deutschland"
+  phone: "+49 170 0000000"
+  email: "alex.weber@example.com"
+  links:
+    - label:
+        en: "Portfolio"
+        de: "Portfolio"
+      url: "alexweber.example.dev"
+    - label:
+        en: "LinkedIn"
+        de: "LinkedIn"
+      url: "linkedin.com/in/alex-weber-example"
+    - label:
+        en: "GitHub"
+        de: "GitHub"
+      url: "github.com/alexweber-example"
+
+headings:
+  education:
+    en: "Education"
+    de: "Studium"
+  experience:
+    en: "Experience"
+    de: "Berufserfahrung"
+  projects:
+    en: "Selected Projects"
+    de: "Ausgewählte Projekte"
+  skills:
+    en: "Technical Skills"
+    de: "Technische Kenntnisse"
+  languages_interests:
+    en: "Languages & Interests"
+    de: "Sprachen & Interessen"
+  languages_label:
+    en: "Languages"
+    de: "Sprachen"
+  interests_label:
+    en: "Interests"
+    de: "Interessen"
+
+education:
+  - active: true
+    institution:
+      en: "Technical University of Example (TUE)"
+      de: "Technische Hochschule Beispiel (THB)"
+    date:
+      en: "10/2024 -- Present"
+      de: "10/2024 -- heute"
+    degree:
+      en: "B.Sc. Computer Science, 4th semester"
+      de: "B.Sc. Informatik, 4. Fachsemester"
+    location:
+      en: "Munich, Germany"
+      de: "München, Deutschland"
+    bullets:
+      - en: "Coursework: algorithms and data structures, relational databases, software engineering, and distributed systems."
+        de: "Relevante Module: Algorithmen und Datenstrukturen, relationale Datenbanken, Software Engineering und verteilte Systeme."
+
+experience:
+  # Add internships or working student roles here and set active: true to display the section.
+  - active: false
+    organization:
+      en: "Example Tech GmbH"
+      de: "Example Tech GmbH"
+    date:
+      en: "04/2025 -- 09/2025"
+      de: "04/2025 -- 09/2025"
+    role:
+      en: "Working Student, Backend Development"
+      de: "Werkstudent Backend-Entwicklung"
+    location:
+      en: "Munich, Germany"
+      de: "München, Deutschland"
+    bullets:
+      - en: "Built internal REST API endpoints in Python and FastAPI with automated integration tests."
+        de: "Entwicklung interner REST-API-Endpunkte mit Python und FastAPI inklusive automatisierter Integrationstests."
+
+projects:
+  - id: "study-planner"
+    active: true
+    title:
+      en: "StudyPulse -- Semester Task Planner"
+      de: "StudyPulse -- Semester-Aufgabenplaner"
+    stack: "TypeScript, Next.js, PostgreSQL"
+    date: "2026"
+    bullets:
+      - en: "Built a responsive web app to organize university deadlines, exam dates, and weekly study blocks."
+        de: "Entwicklung einer responsiven Web-App zur Organisation von Abgabefristen, Prüfungsterminen und wöchentlichen Lernblöcken."
+      - en: "Repository: `github.com/alexweber-example/studypulse`."
+        de: "Repository: `github.com/alexweber-example/studypulse`."
+
+  - id: "transit-dashboard"
+    active: true
+    title:
+      en: "CityRail -- Live Transit Delay Monitor"
+      de: "CityRail -- Live-Verspätungsmonitor für den ÖPNV"
+    stack: "Python, Docker, REST APIs"
+    date: "2025"
+    bullets:
+      - en: "Implemented a containerized ingestion pipeline that tracks regional train delays and stores daily reliability metrics."
+        de: "Implementierung einer containerisierten Datenpipeline zur Erfassung von Zugverspätungen und Speicherung täglicher Zuverlässigkeitskennzahlen."
+      - en: "Repository: `github.com/alexweber-example/cityrail`."
+        de: "Repository: `github.com/alexweber-example/cityrail`."
+
+  - id: "older-archived-project"
+    active: false
+    title:
+      en: "CLI Budget Tracker (Archived Example)"
+      de: "CLI-Haushaltsbuch (Archiviertes Beispiel)"
+    stack: "Python, SQLite"
+    date: "2024"
+    bullets:
+      - en: "Toggle active: false to keep older projects stored in YAML without breaking the strict 1-page CV budget."
+        de: "Mit active: false bleiben ältere Projekte im YAML erhalten, ohne das 1-Seiten-Limit zu überschreiten."
+
+skills:
+  - active: true
+    category:
+      en: "Programming Languages"
+      de: "Programmiersprachen"
+    items:
+      en: "Python and Java (very good knowledge), TypeScript (practical project experience)."
+      de: "Python und Java (sehr gute Kenntnisse), TypeScript (Praxiserfahrung aus Projekten)."
+  - active: true
+    category:
+      en: "Web & Databases"
+      de: "Webentwicklung & Datenbanken"
+    items:
+      en: "Next.js, REST APIs, PostgreSQL, SQLite, Docker, Git and GitHub."
+      de: "Next.js, REST-APIs, PostgreSQL, SQLite, Docker, Git und GitHub."
+
+languages:
+  en: "German (C2), English (C1), Spanish (B1)."
+  de: "Deutsch (C2), Englisch (C1), Spanisch (B1)."
+
+interests:
+  en: "Cycling and open-source tooling."
+  de: "Radfahren und Open-Source-Projekte."

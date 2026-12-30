@@ -1,0 +1,179 @@
+%-------------------------
+% << doc_comment >>
+% Generated deterministically by latex-cv-updater/scripts/build_cv.py
+% Do NOT edit this .tex file manually; edit master_cv.yaml instead.
+%-------------------------
+
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[<< babel_lang >>]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+%----------PAGE LAYOUT----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+%----------PAGE MARGINS----------
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\renewcommand{\baselinestretch}{1.02}
+
+%----------SECTIONS----------
+\titleformat{\section}
+  {\vspace{1pt}\scshape\raggedright\large}
+  {}{0em}{}[\color{black}\titlerule]
+
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+\pdfgentounicode=1
+
+%----------COMMANDS----------
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1pt}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{1pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+  \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \small#1 & \small#2 \\
+  \end{tabular*}\vspace{1pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{
+  \begin{itemize}[leftmargin=0.15in,label={},itemsep=4pt,topsep=3pt,parsep=0pt]
+}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\newcommand{\resumeItemListStart}{
+  \begin{itemize}[leftmargin=0.2in,itemsep=2pt,topsep=2pt,parsep=0pt]
+}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+  \textbf{\Huge \scshape << profile.name | tex_escape >>} \\ \vspace{4pt}
+  \small \textbf{<< profile.headline | tex_escape >>} \\ \vspace{5pt}
+  \small << contact_line >> \\ \vspace{3pt}
+  \small << links_line >>
+\end{center}
+\vspace{-2pt}
+
+<% if education %>
+%----------EDUCATION----------
+\section{<< headings.education | tex_escape >>}
+\resumeSubHeadingListStart
+<% for edu in education %>
+  \resumeSubheading
+    {<< edu.institution | tex_escape >>}
+    {<< edu.date | tex_escape >>}
+    {<< edu.degree | tex_escape >>}
+    {<< edu.location | tex_escape >>}
+<% if edu.bullets %>
+  \resumeItemListStart
+<% for item in edu.bullets %>
+    \resumeItem{<< item | tex_rich >>}
+<% endfor %>
+  \resumeItemListEnd
+<% endif %>
+<% endfor %>
+\resumeSubHeadingListEnd
+<% endif %>
+
+<% if experience %>
+%----------EXPERIENCE----------
+\section{<< headings.experience | tex_escape >>}
+\resumeSubHeadingListStart
+<% for exp in experience %>
+  \resumeSubheading
+    {<< exp.organization | tex_escape >>}
+    {<< exp.date | tex_escape >>}
+    {<< exp.role | tex_escape >>}
+    {<< exp.location | tex_escape >>}
+<% if exp.bullets %>
+  \resumeItemListStart
+<% for item in exp.bullets %>
+    \resumeItem{<< item | tex_rich >>}
+<% endfor %>
+  \resumeItemListEnd
+<% endif %>
+<% endfor %>
+\resumeSubHeadingListEnd
+<% endif %>
+
+<% if projects %>
+%----------PROJECTS----------
+\section{<< headings.projects | tex_escape >>}
+\resumeSubHeadingListStart
+<% for proj in projects %>
+  \resumeProjectHeading
+    {\textbf{<< proj.title | tex_escape >>} $|$ \emph{<< proj.stack | tex_escape >>}}
+    {<< proj.date | tex_escape >>}
+<% if proj.bullets %>
+  \resumeItemListStart
+<% for item in proj.bullets %>
+    \resumeItem{<< item | tex_rich >>}
+<% endfor %>
+  \resumeItemListEnd
+<% endif %>
+<% endfor %>
+\resumeSubHeadingListEnd
+<% endif %>
+
+<% if skills %>
+%----------TECHNICAL SKILLS----------
+\section{<< headings.skills | tex_escape >>}
+\small{
+<% for skill in skills %>
+\textbf{<< skill['category'] | tex_escape >>:} << skill['items'] | tex_rich >><% if not loop.last %>\\[2pt]
+
+<% else %>
+
+<% endif %>
+<% endfor %>
+}
+<% endif %>
+
+<% if languages or interests %>
+%----------LANGUAGES & INTERESTS----------
+\section{<< headings.languages_interests | tex_escape >>}
+\small{
+<% if languages %>
+\textbf{<< headings.languages_label | tex_escape >>:} << languages | tex_rich >><% if interests %>\\[2pt]
+
+<% endif %>
+<% endif %>
+<% if interests %>
+\textbf{<< headings.interests_label | tex_escape >>:} << interests | tex_rich >>
+<% endif %>
+}
+<% endif %>
+
+\end{document}
