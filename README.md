@@ -1,8 +1,10 @@
+<img width="717" height="848" alt="Screenshot 2026-12-30 193441" src="https://github.com/user-attachments/assets/64d3dab2-fc86-4b14-aac0-9ecf33e8018f" />
 # latex-cv-updater
 
 An open-source **Agent Skill (`SKILL.md`)** you add to **Claude Code, Antigravity, Cursor, Codex, or Gemini CLI** to keep your **English + German LaTeX CV** updated whenever you finish a project, add a skill, or pass a language exam—**without burning tokens or breaking your layout each time.**
 
-[cv_en.pdf](https://github.com/user-attachments/files/37024664/cv_en.pdf)
+<img width="717" height="848" alt="Screenshot 2026-12-30 193441" src="https://github.com/user-attachments/assets/82e40fc4-30a0-4768-a1f2-7601a69315c3" />
+
 
 
 ---
