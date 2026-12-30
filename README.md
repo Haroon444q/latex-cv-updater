@@ -3,9 +3,7 @@
 
 An open-source **Agent Skill (`SKILL.md`)** you add to **Claude Code, Antigravity, Cursor, Codex, or Gemini CLI** to keep your **English + German LaTeX CV** updated whenever you finish a project, add a skill, or pass a language exam—**without burning tokens or breaking your layout each time.**
 
-
-
-![Uploading Untitled-2026-12-28-1339.png…]()
+<img width="1232" height="1534" alt="Untitled-2026-12-28-1339" src="https://github.com/user-attachments/assets/da1c3d00-4618-407e-8f61-993d12225e60" />
 
 
 ---
