@@ -5,8 +5,8 @@ An open-source **Agent Skill (`SKILL.md`)** you add to **Claude Code, Antigravit
 
 
 
+![Uploading Untitled-2026-12-28-1339.png…]()
 
-<img width="1338" height="691" alt="image" src="https://github.com/user-attachments/assets/1574d6bb-28f3-4a10-bb05-be5c025bec60" />
 
 ---
 
