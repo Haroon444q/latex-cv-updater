@@ -46,3 +46,78 @@ Casual update ("I passed Goethe C1" / "Add my Docker achievement to Otty")
   cv_en.pdf (1 page) + cv_de.pdf (1 page)
         │
         └── If either PDF hits 2 pages ──► Triggers One-In, One-Out gate
+```
+
+---
+
+## What It Handles Automatically
+
+- **Bilingual Sync (English + Natural German):** Produces idiomatic German *Lebenslauf* phrasing (*Nominalstil*), preserves standard English IT terminology (`API`, `Docker`, `TypeScript`, `REST`), and enforces CEFR levels (`A2`–`C2`).
+- **Mandatory Input Gate for Projects:** Before writing a new project or achievement, the agent asks for your real tech stack, deliverable, and proof in one short numbered message—never inventing numbers or percentages.
+- **Strict 1-Page Budget ("One-In, One-Out"):** German text naturally runs 15–25% longer than English. If either compiled PDF overflows to page 2, `build_cv.py` flags it; the agent tightens wording first and, if it still overflows, proposes which older project to archive (`active: false`, never deleted) instead of shrinking fonts.
+- **Works With or Without Local LaTeX:** Compiles PDFs locally if MiKTeX or TeX Live is installed, and falls back cleanly to generating Overleaf-ready `cv_en.tex` and `cv_de.tex` files if not.
+
+---
+
+## Prerequisites
+
+- **Python 3.9+** with `pyyaml` and `jinja2`:
+  ```bash
+  pip install pyyaml jinja2
+  ```
+- **Optional (for local PDF compilation & automatic 1-page verification):**
+  - **Windows:** `winget install MiKTeX.MiKTeX` *(open MiKTeX Console once → Settings → set "Install missing packages on-the-fly" to **Always**)*
+  - **macOS:** `brew install --cask mactex-no-gui`
+  - **Linux:** `sudo apt install texlive-latex-base texlive-latex-extra texlive-lang-german`
+
+*(No local TeX installed? Skip this—the script still outputs clean `cv_en.tex` and `cv_de.tex` files ready to drop into Overleaf.)*
+
+---
+
+## Installation
+
+Built on the open [Agent Skills](https://agentskills.io) standard—drop the exact same folder into your preferred coding agent or Claude app.
+
+| Tool | Fast Install (Skills CLI) | Manual Install |
+|---|---|---|
+| **Claude Code** | `npx skills add Haroon444q/latex-cv-updater -a claude-code` | Copy `skills/latex-cv-updater/` to `.claude/skills/` |
+| **Google Antigravity** | `npx skills add Haroon444q/latex-cv-updater -a antigravity` | Copy `skills/latex-cv-updater/` to `.agents/skills/` |
+| **Cursor** | `npx skills add Haroon444q/latex-cv-updater -a cursor` | Copy `skills/latex-cv-updater/` to `.agents/skills/` |
+| **Codex CLI** | `npx skills add Haroon444q/latex-cv-updater -a codex` | Copy `skills/latex-cv-updater/` to `.agents/skills/` |
+| **Gemini CLI** | `npx skills add Haroon444q/latex-cv-updater -a gemini-cli` | Copy `skills/latex-cv-updater/` to `.agents/skills/` |
+| **Claude.ai (Web / Desktop)** | *No CLI needed* | Enable **Code execution** in *Settings → Capabilities*, then upload `latex-cv-updater.zip` from [Releases](https://github.com/Haroon444q/latex-cv-updater/releases) under **Customize → Skills** |
+
+Start a new chat after installing so your agent discovers the skill.
+
+---
+
+## Quick Start
+
+### 1. First-time setup
+Open a new chat in your workspace and say:
+> *"Set up my bilingual CV using latex-cv-updater. Here is my current CV: [paste or attach your CV]"*
+
+The skill copies `assets/master_cv.example.yaml` into your personal workspace folder, seeds your English and German entries, and outputs compiled files into `./cv_output/` (or your custom path configured in `CLAUDE.local.md`).
+
+### 2. Everyday updates
+- **Micro-update (fast path, minimal tokens):** *"I passed Goethe C1 German and added Docker to my skills."*
+- **Project achievement (triggers 1-turn fact check):** *"Update my Otty project with a new achievement."*
+- **Direct manual rebuild (0 tokens):**
+  ```bash
+  python skills/latex-cv-updater/scripts/build_cv.py \
+    --input data/master_cv.yaml \
+    --output cv_output \
+    --lang both
+  ```
+
+---
+
+## Privacy Note
+
+Keep your personal `master_cv.yaml` and compiled PDFs **outside** the skill folder and listed in `.gitignore` so your contact details are never committed to a public repository.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE). Built by [Mohamed Haroun Ekridih](https://github.com/Haroon444q).
